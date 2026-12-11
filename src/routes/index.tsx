@@ -206,10 +206,10 @@ function Hero({ selected }: { selected: SkillCategoryId[] }) {
   // One lens, one paragraph. With nothing selected this is the default bio, unchanged.
   const lensIntro = buildIntro(selected, lang, t.introLens);
 
-  // Auto-cycle every 7s; any slide change (manual or auto) restarts the timer.
+  // Auto-cycle every 4s; any slide change (manual or auto) restarts the timer.
   useEffect(() => {
     if (!canCycle || prefersReducedMotion() || hover) return;
-    const timer = setTimeout(() => go((active + 1) % pool.length), 7000);
+    const timer = setTimeout(() => go((active + 1) % pool.length), 4000);
     return () => clearTimeout(timer);
   }, [active, canCycle, pool.length, hover, cycle]);
 
@@ -399,7 +399,7 @@ function Hero({ selected }: { selected: SkillCategoryId[] }) {
             <span className={`${label} tabular-nums`}>
               {t.showcaseCounter(index + 1, pool.length)}
             </span>
-            <div className="mt-1 truncate text-base font-semibold tracking-tight">
+            <div className="mt-1 line-clamp-2 text-xl font-semibold tracking-tight sm:text-2xl lg:text-[clamp(1.25rem,3.4vh,2.25rem)] lg:leading-[1.1]">
               {project.title}
             </div>
           </div>
@@ -424,7 +424,7 @@ function Hero({ selected }: { selected: SkillCategoryId[] }) {
                       style={
                         canCycle
                           ? {
-                              animation: "hero-progress 7s linear forwards",
+                              animation: "hero-progress 4s linear forwards",
                               animationPlayState: hover ? "paused" : "running",
                             }
                           : undefined
